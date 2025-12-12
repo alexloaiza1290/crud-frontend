@@ -1,0 +1,46 @@
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="card shadow-sm p-4">
+                <h2 class="card-title text-center mb-4">
+                    {{ isEditMode ? 'Editar usuario' : 'Agregar nuevo usuario' }}
+                </h2>
+                <form (ngSubmit)="saveUser()">
+
+                    <div class="mb-3">
+                        <label for="username" class="form-label">Nombres:</label>
+                        <input
+                            type="text"
+                            class="form-control"
+                            id="username"
+                            [(ngModel)]="user.username"
+                            name="username"
+                            required
+                        />
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Correo electrónico:</label>
+                        <input
+                            type="email"
+                            class="form-control"
+                            id="email"
+                            [(ngModel)]="user.email"
+                            name="email"
+                            required
+                        />
+                    </div>
+
+                    <div class="d-grid gap-2 mt-4">
+                        <button class="btn btn-primary" type="submit">
+                            {{ isEditMode ? 'Actualizar' : 'Agregar' }} Usuario
+                        </button>
+                        <button class="btn btn-outline-secondary" type="button" (click)="router.navigate(['/'])">
+                            Cancelar
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
